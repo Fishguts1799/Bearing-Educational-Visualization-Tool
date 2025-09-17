@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Bearing Defect Animation</title>
+  <!-- p5.js for animation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+  <!-- Plotly for spectrum -->
+  <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    #controls { margin-bottom: 16px; }
+    label { margin-right: 10px; }
+    input, select { width: 80px; margin-right: 12px; }
+    button { margin-left: 12px; }
+    canvas { border: 1px solid #ccc; }
+  </style>
+</head>
+<body>
+  <h1>Bearing Defect Visualization</h1>
+
+  <div id="controls">
+    <label>Pitch Diameter (mm): <input type="number" id="pitchDiameter" value="50"></label>
+    <label>Ball Diameter (mm): <input type="number" id="ballDiameter" value="10"></label>
+    <label>Contact Angle (deg): <input type="number" id="contactAngle" value="0"></label>
+    <label>Shaft RPM: <input type="number" id="shaftRPM" value="1800"></label>
+    <label>Number of Balls: <input type="number" id="numBalls" value="8"></label>
+    <label>Defect:
+      <select id="defect">
+        <option value="none">None</option>
+        <option value="inner">Inner Race</option>
+        <option value="outer">Outer Race</option>
+        <option value="cage">Cage</option>
+        <option value="ball">Rolling Element</option>
+      </select>
+    </label>
+    <button id="calcBtn">Calculate</button>
+    <br><br>
+    <label>Animation Slowdown:
+      <input type="range" id="slowdown" min="1" max="400" step="1" value="200">
+    </label>
+    <span id="slowVal">200</span>x
+  </div>
+
+  <div id="bearingCanvas"></div>
+
+  <h3>Results</h3>
+  <div id="results"></div>
+
+  <h3>Spectrum</h3>
+  <div id="spectrumPlot"></div>
+
+  <script src="bearing.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
