@@ -92,7 +92,7 @@ function draw() {
 
     push();
     translate(bx, by);
-    rotate(-ballSpin);
+    rotate(-ballSpin+cageAngle);
     stroke(0); strokeWeight(1.5);
     line(-ballR * 0.5, 0, ballR * 0.5, 0);
     line(0, -ballR * 0.5, 0, ballR * 0.5);
@@ -120,7 +120,7 @@ function draw() {
   // Draw a small red defect dot on the edge of the ball
   push();
   translate(bx, by);
-  rotate(-ballSpin); // rotate with the ball spin
+  rotate(-ballSpin+cageAngle); // rotate with the ball spin
   noStroke(); fill("red");
   ellipse(0, -ballR, 5, 5); // dot at top edge of ball
   pop();
